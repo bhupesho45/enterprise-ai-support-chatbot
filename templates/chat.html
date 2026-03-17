@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus · Support AI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white:       #ffffff;
+    --bg:          #f4f6fb;
+    --surface:     #ffffff;
+    --surface2:    #f8f9fc;
+
+    --blue:        #2563eb;
+    --blue-mid:    #3b82f6;
+    --blue-light:  #eff6ff;
+    --blue-muted:  #dbeafe;
+    --blue-border: #bfdbfe;
+
+    --slate-900:   #0f172a;
+    --slate-700:   #334155;
+    --slate-500:   #64748b;
+    --slate-300:   #cbd5e1;
+    --slate-200:   #e2e8f0;
+    --slate-100:   #f1f5f9;
+
+    --border:      #e8ecf2;
+    --border2:     #c7d7f0;
+
+    --green:       #16a34a;
+    --green-bg:    #f0fdf4;
+
+    --red:         #dc2626;
+    --cyan:        #0891b2;
+    --cyan-bg:     #ecfeff;
+
+    --shadow-sm:   0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+    --shadow-md:   0 4px 16px rgba(37,99,235,0.10), 0 1px 4px rgba(15,23,42,0.06);
+
+    --font:        'DM Sans', sans-serif;
+    --mono:        'DM Mono', monospace;
+    --r:           12px;
+  }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--slate-900);
+    display: flex;
+    height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 252px;
+    flex-shrink: 0;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .sidebar-top {
+    padding: 20px 16px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-md);
+  }
+
+  .logo-mark i { color: white; font-size: 14px; }
+
+  .logo-name { font-size: 16px; font-weight: 600; color: var(--slate-900); letter-spacing: -0.3px; }
+  .logo-tag  { font-size: 10px; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.7px; font-weight: 500; }
+
+  .new-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px;
+    background: var(--blue);
+    border: none;
+    border-radius: var(--r);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font);
+    box-shadow: 0 2px 8px rgba(37,99,235,0.30);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.12s;
+    letter-spacing: 0.1px;
+  }
+
+  .new-btn:hover { background: #1d4ed8; box-shadow: 0 4px 14px rgba(37,99,235,0.35); transform: translateY(-1px); }
+  .new-btn:active { transform: none; }
+
+  .sidebar-body { padding: 12px 10px; flex: 1; overflow-y: auto; }
+
+  .sb-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--slate-500);
+    padding: 10px 8px 5px;
+  }
+
+  .sb-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--slate-700);
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: var(--font);
+    width: 100%;
+    text-align: left;
+    transition: background 0.13s, color 0.13s;
+  }
+
+  .sb-item:hover { background: var(--blue-light); color: var(--blue); }
+
+  .sb-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--slate-100);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--slate-500);
+    flex-shrink: 0;
+    transition: background 0.13s, border-color 0.13s, color 0.13s;
+  }
+
+  .sb-item:hover .sb-icon { background: var(--blue-muted); border-color: var(--blue-border); color: var(--blue); }
+
+  .sidebar-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-av {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .user-name { font-size: 13px; font-weight: 500; color: var(--slate-900); }
+  .user-dept { font-size: 11px; color: var(--slate-500); }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+
+  /* topbar */
+  .topbar {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tb-left { display: flex; align-items: center; gap: 12px; }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--green-bg);
+    border: 1px solid #bbf7d0;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.2px;
+  }
+
+  .s-dot {
+    width: 5px; height: 5px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: sdot 2s ease-in-out infinite;
+  }
+
+  @keyframes sdot {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .tb-title { font-size: 14px; font-weight: 600; color: var(--slate-900); letter-spacing: -0.2px; }
+
+  .tb-divider { width: 1px; height: 16px; background: var(--border); }
+
+  .tb-right { display: flex; align-items: center; gap: 5px; }
+
+  .icon-btn {
+    width: 32px; height: 32px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--slate-500);
+    font-size: 12px;
+    transition: all 0.14s;
+  }
+
+  .icon-btn:hover { border-color: var(--blue-border); color: var(--blue); background: var(--blue-light); }
+
+  /* ── MESSAGES ── */
+  #chatMessages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #chatMessages::-webkit-scrollbar { width: 4px; }
+  #chatMessages::-webkit-scrollbar-thumb { background: var(--slate-200); border-radius: 4px; }
+
+  /* empty state */
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .empty-hero {
+    width: 68px; height: 68px;
+    background: var(--white);
+    border: 1.5px solid var(--blue-border);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md), 0 0 0 8px var(--blue-light);
+    animation: float 3.5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .empty-hero i { font-size: 24px; color: var(--blue); }
+
+  .empty-h { font-size: 24px; font-weight: 600; color: var(--slate-900); letter-spacing: -0.4px; }
+  .empty-p { font-size: 14px; color: var(--slate-500); line-height: 1.65; max-width: 340px; }
+
+  .sug-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .sug-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.18s;
+  }
+
+  .sug-card:hover {
+    border-color: var(--blue-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .sug-icon {
+    width: 32px; height: 32px;
+    background: var(--blue-light);
+    border: 1px solid var(--blue-muted);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .sug-icon i { font-size: 12px; color: var(--blue); }
+  .sug-title { font-size: 13px; font-weight: 600; color: var(--slate-900); margin-bottom: 3px; }
+  .sug-sub   { font-size: 11px; color: var(--slate-500); }
+
+  /* day divider */
+  .day-div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px 8px;
+    max-width: 840px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .div-line { flex: 1; height: 1px; background: var(--border); }
+  .div-text { font-size: 11px; color: var(--slate-500); font-family: var(--mono); }
+
+  /* messages */
+  .msg-wrap {
+    padding: 10px 24px;
+    animation: fadeSlide 0.25s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .msg-row {
+    display: flex;
+    gap: 12px;
+    max-width: 840px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .msg-row.user { flex-direction: row-reverse; }
+
+  .av {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .av-bot {
+    background: var(--blue);
+    box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+  }
+
+  .av-bot i { color: white; font-size: 13px; }
+
+  .av-user {
+    background: var(--slate-100);
+    border: 1px solid var(--border);
+  }
+
+  .av-user i { color: var(--slate-500); }
+
+  .msg-body { display: flex; flex-direction: column; gap: 5px; max-width: 72%; }
+  .msg-row.user .msg-body { align-items: flex-end; }
+
+  .bubble {
+    font-size: 14px;
+    line-height: 1.68;
+    padding: 11px 15px;
+    border-radius: 14px;
+    word-break: break-word;
+  }
+
+  .bubble-bot {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--slate-900);
+    box-shadow: var(--shadow-sm);
+    border-top-left-radius: 4px;
+  }
+
+  .bubble-user {
+    background: var(--blue);
+    color: white;
+    border-top-right-radius: 4px;
+    box-shadow: 0 3px 12px rgba(37,99,235,0.22);
+  }
+
+  .msg-time {
+    font-size: 10px;
+    color: var(--slate-500);
+    font-family: var(--mono);
+    padding: 0 3px;
+  }
+
+  .intent-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .b-policy { background: var(--blue-light); border: 1px solid var(--blue-muted); color: var(--blue); }
+  .b-ticket { background: var(--cyan-bg); border: 1px solid #a5f3fc; color: var(--cyan); }
+  .b-error  { background: #fef2f2; border: 1px solid #fecaca; color: var(--red); }
+
+  /* typing */
+  .typing-wrap { padding: 10px 24px; }
+
+  .typing-row {
+    display: flex;
+    gap: 12px;
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  .typing-bub {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    border-top-left-radius: 4px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .t-dot {
+    width: 6px; height: 6px;
+    background: var(--blue-mid);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: tdot 1.2s ease-in-out infinite;
+  }
+
+  .t-dot:nth-child(2) { animation-delay: 0.16s; }
+  .t-dot:nth-child(3) { animation-delay: 0.32s; }
+
+  @keyframes tdot {
+    0%,100% { opacity: 0.25; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* ── INPUT ZONE ── */
+  .input-zone {
+    flex-shrink: 0;
+    padding: 14px 24px 18px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -1px 6px rgba(15,23,42,0.04);
+  }
+
+  .input-inner {
+    max-width: 840px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chips-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--slate-500);
+    font-family: var(--font);
+    transition: all 0.14s;
+  }
+
+  .chip:hover { border-color: var(--blue-border); color: var(--blue); background: var(--blue-light); }
+  .chip i { font-size: 10px; }
+
+  .input-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 10px 10px 16px;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+
+  .input-box:focus-within {
+    border-color: var(--blue-mid);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    background: var(--white);
+  }
+
+  #messageInput {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--slate-900);
+    resize: none;
+    min-height: 22px;
+    max-height: 140px;
+    line-height: 1.55;
+    padding: 2px 0;
+  }
+
+  #messageInput::placeholder { color: var(--slate-300); }
+
+  .input-actions { display: flex; gap: 5px; align-items: center; }
+
+  .act-btn {
+    width: 30px; height: 30px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: var(--slate-400);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.13s;
+  }
+
+  .act-btn:hover { color: var(--blue); background: var(--blue-light); }
+
+  .send-btn {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(37,99,235,0.30);
+    transition: all 0.15s;
+  }
+
+  .send-btn:hover { background: #1d4ed8; transform: scale(1.07); box-shadow: 0 4px 16px rgba(37,99,235,0.38); }
+  .send-btn:active { transform: scale(0.96); }
+  .send-btn:disabled { opacity: 0.35; transform: none; box-shadow: none; cursor: not-allowed; }
+
+  .input-hint { text-align: center; font-size: 11px; color: var(--slate-400); }
+  .input-hint b { color: var(--slate-600); font-weight: 500; }
+
+  /* loading overlay */
+  #loadingOverlay {
+    position: fixed; inset: 0;
+    background: rgba(248,250,252,0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  #loadingOverlay.hidden { display: none; }
+
+  .loading-card {
+    background: var(--white);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .spin {
+    width: 32px; height: 32px;
+    border: 2.5px solid var(--blue-muted);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.65s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-card p { font-size: 13px; color: var(--slate-500); }
+
+  #rtime {
+    position: fixed;
+    bottom: 8px; right: 14px;
+    font-size: 10px;
+    color: var(--slate-400);
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 680px) {
+    .sidebar { display: none; }
+    .msg-wrap, .typing-wrap { padding: 8px 14px; }
+    .input-zone { padding: 10px 14px 14px; }
+    .sug-grid { grid-template-columns: 1fr; }
+    .topbar { padding: 0 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo-row">
+      <div class="logo-mark"><i class="fas fa-bolt"></i></div>
+      <div>
+        <div class="logo-name">Nexus</div>
+        <div class="logo-tag">Support AI</div>
+      </div>
+    </div>
+    <button class="new-btn" onclick="clearChat()">
+      <i class="fas fa-plus"></i> New Conversation
+    </button>
+  </div>
+
+  <div class="sidebar-body">
+    <div class="sb-label">Quick Access</div>
+
+    <button class="sb-item" onclick="sendQuick('What is the company leave policy?')">
+      <div class="sb-icon"><i class="fas fa-calendar-check"></i></div>
+      Leave Policy
+    </button>
+    <button class="sb-item" onclick="sendQuick('Work from home policy guidelines')">
+      <div class="sb-icon"><i class="fas fa-house-laptop"></i></div>
+      WFH Policy
+    </button>
+    <button class="sb-item" onclick="sendQuick('My laptop is not working, need IT support')">
+      <div class="sb-icon"><i class="fas fa-laptop"></i></div>
+      IT Support
+    </button>
+    <button class="sb-item" onclick="sendQuick('VPN connection problem')">
+      <div class="sb-icon"><i class="fas fa-network-wired"></i></div>
+      VPN Issues
+    </button>
+    <button class="sb-item" onclick="sendQuick('Password reset or access issue')">
+      <div class="sb-icon"><i class="fas fa-key"></i></div>
+      Access & Auth
+    </button>
+    <button class="sb-item" onclick="sendQuick('Payslip or payroll query')">
+      <div class="sb-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+      Payroll Query
+    </button>
+
+    <div class="sb-label" style="margin-top:8px;">Recent</div>
+    <button class="sb-item"><div class="sb-icon"><i class="fas fa-clock"></i></div> Leave request — Mar 12</button>
+    <button class="sb-item"><div class="sb-icon"><i class="fas fa-clock"></i></div> VPN setup — Mar 8</button>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-av">JD</div>
+    <div>
+      <div class="user-name">John Doe</div>
+      <div class="user-dept">Engineering · L4</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="status-pill">
+        <div class="s-dot"></div>
+        Online
+      </div>
+      <div class="tb-divider"></div>
+      <span class="tb-title">Enterprise Support Assistant</span>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn" title="Search conversations"><i class="fas fa-magnifying-glass"></i></button>
+      <button class="icon-btn" title="Clear chat" onclick="clearChat()"><i class="fas fa-trash-can"></i></button>
+      <button class="icon-btn" title="Settings"><i class="fas fa-sliders"></i></button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div id="chatMessages">
+    <div id="emptyState" class="empty-state">
+      <div class="empty-hero"><i class="fas fa-robot"></i></div>
+      <div>
+        <div class="empty-h">How can I help you today?</div>
+        <div class="empty-p" style="margin-top:8px;">
+          Ask me about company policies, raise IT support tickets,
+          or get instant answers — 24/7.
+        </div>
+      </div>
+      <div class="sug-grid">
+        <button class="sug-card" onclick="sendQuick('What is the company leave policy?')">
+          <div class="sug-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="sug-title">Leave Policy</div>
+          <div class="sug-sub">Annual, sick & casual leave</div>
+        </button>
+        <button class="sug-card" onclick="sendQuick('Work from home policy guidelines')">
+          <div class="sug-icon"><i class="fas fa-house-laptop"></i></div>
+          <div class="sug-title">WFH Policy</div>
+          <div class="sug-sub">Remote work guidelines</div>
+        </button>
+        <button class="sug-card" onclick="sendQuick('My laptop is not working')">
+          <div class="sug-icon"><i class="fas fa-laptop"></i></div>
+          <div class="sug-title">IT Support</div>
+          <div class="sug-sub">Hardware & software issues</div>
+        </button>
+        <button class="sug-card" onclick="sendQuick('VPN connection problem')">
+          <div class="sug-icon"><i class="fas fa-network-wired"></i></div>
+          <div class="sug-title">VPN Issue</div>
+          <div class="sug-sub">Network & connectivity</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-zone">
+    <div class="input-inner">
+      <div class="chips-row">
+        <button class="chip" onclick="sendQuick('What is the company leave policy?')">
+          <i class="fas fa-calendar-check"></i> Leave
+        </button>
+        <button class="chip" onclick="sendQuick('My laptop is not working')">
+          <i class="fas fa-laptop"></i> IT Issue
+        </button>
+        <button class="chip" onclick="sendQuick('VPN connection problem')">
+          <i class="fas fa-network-wired"></i> VPN
+        </button>
+        <button class="chip" onclick="sendQuick('Work from home policy')">
+          <i class="fas fa-house-laptop"></i> WFH
+        </button>
+      </div>
+
+      <div class="input-box">
+        <textarea
+          id="messageInput"
+          placeholder="Ask about policies, IT issues, access requests…"
+          rows="1"
+        ></textarea>
+        <div class="input-actions">
+          <button class="act-btn" onclick="toggleVoice()" title="Voice input">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <i class="fas fa-arrow-up"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="input-hint">
+        Nexus may make mistakes — verify critical info with <b>HR</b> or <b>IT</b>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="loadingOverlay" class="hidden">
+  <div class="loading-card">
+    <div class="spin"></div>
+    <p>Thinking…</p>
+  </div>
+</div>
+
+<span id="rtime"></span>
+
+<script>
+  let isTyping = false;
+  let hasMessages = false;
+  let sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).substr(2,8);
+  let messageHistory = [];
+
+  const input = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    input.focus();
+    input.addEventListener('input', () => {
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { input.value = ''; input.focus(); }
+    });
+  });
+
+  async function sendMessage() {
+    const msg = input.value.trim();
+    if (!msg || isTyping) return;
+
+    isTyping = true;
+    sendBtn.disabled = true;
+    const t0 = Date.now();
+
+    hideEmpty();
+    appendMsg(msg, 'user');
+    input.value = '';
+    input.style.height = 'auto';
+    showTyping();
+
+    try {
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, session_id: sessionId })
+      });
+      const data = await res.json();
+      hideTyping();
+      appendMsg(data.response, 'bot', data.intent);
+      document.getElementById('rtime').textContent = (Date.now() - t0) + ' ms';
+    } catch {
+      hideTyping();
+      appendMsg('Connection error — please try again.', 'bot', 'error');
+    } finally {
+      isTyping = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  function hideEmpty() {
+    if (!hasMessages) {
+      const el = document.getElementById('emptyState');
+      if (el) {
+        const d = document.createElement('div');
+        d.className = 'day-div';
+        d.innerHTML = `<div class="div-line"></div><span class="div-text">Today · ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span><div class="div-line"></div>`;
+        el.replaceWith(d);
+      }
+      hasMessages = true;
+    }
+  }
+
+  function appendMsg(text, sender, intent = null) {
+    const c = document.getElementById('chatMessages');
+    const wrap = document.createElement('div');
+    wrap.className = 'msg-wrap';
+
+    const time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+    let badge = '';
+    if (sender === 'bot' && intent && intent !== 'general_query') {
+      const map = {
+        policy_question: ['b-policy','fa-file-lines','Policy'],
+        issue_reporting: ['b-ticket','fa-ticket','Ticket Created'],
+        error:           ['b-error','fa-circle-xmark','Error']
+      };
+      const [cls, ico, lbl] = map[intent] || ['b-policy','fa-circle-info', intent.replace(/_/g,' ')];
+      badge = `<div class="intent-badge ${cls}"><i class="fas ${ico}"></i>${lbl}</div>`;
+    }
+
+    if (sender === 'user') {
+      wrap.innerHTML = `
+        <div class="msg-row user">
+          <div class="av av-user"><i class="fas fa-user"></i></div>
+          <div class="msg-body">
+            <div class="bubble bubble-user">${esc(text)}</div>
+            <div class="msg-time">${time}</div>
+          </div>
+        </div>`;
+    } else {
+      wrap.innerHTML = `
+        <div class="msg-row">
+          <div class="av av-bot"><i class="fas fa-bolt"></i></div>
+          <div class="msg-body">
+            ${badge}
+            <div class="bubble bubble-bot">${esc(text)}</div>
+            <div class="msg-time">Nexus · ${time}</div>
+          </div>
+        </div>`;
+    }
+
+    c.appendChild(wrap);
+    c.scrollTop = c.scrollHeight;
+    messageHistory.push({ text, sender, intent, ts: new Date() });
+  }
+
+  function showTyping() {
+    const c = document.getElementById('chatMessages');
+    const el = document.createElement('div');
+    el.id = 'typingInd';
+    el.className = 'typing-wrap';
+    el.innerHTML = `
+      <div class="typing-row">
+        <div class="av av-bot"><i class="fas fa-bolt"></i></div>
+        <div class="typing-bub">
+          <div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div>
+        </div>
+      </div>`;
+    c.appendChild(el);
+    c.scrollTop = c.scrollHeight;
+  }
+
+  function hideTyping() {
+    const el = document.getElementById('typingInd');
+    if (el) el.remove();
+  }
+
+  function sendQuick(m) { input.value = m; sendMessage(); }
+
+  function clearChat() {
+    const c = document.getElementById('chatMessages');
+    c.innerHTML = `
+      <div id="emptyState" class="empty-state">
+        <div class="empty-hero"><i class="fas fa-robot"></i></div>
+        <div>
+          <div class="empty-h">How can I help you today?</div>
+          <div class="empty-p" style="margin-top:8px;">
+            Ask me about company policies, raise IT support tickets,
+            or get instant answers — 24/7.
+          </div>
+        </div>
+        <div class="sug-grid">
+          <button class="sug-card" onclick="sendQuick('What is the company leave policy?')">
+            <div class="sug-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="sug-title">Leave Policy</div>
+            <div class="sug-sub">Annual, sick & casual leave</div>
+          </button>
+          <button class="sug-card" onclick="sendQuick('Work from home policy guidelines')">
+            <div class="sug-icon"><i class="fas fa-house-laptop"></i></div>
+            <div class="sug-title">WFH Policy</div>
+            <div class="sug-sub">Remote work guidelines</div>
+          </button>
+          <button class="sug-card" onclick="sendQuick('My laptop is not working')">
+            <div class="sug-icon"><i class="fas fa-laptop"></i></div>
+            <div class="sug-title">IT Support</div>
+            <div class="sug-sub">Hardware & software issues</div>
+          </button>
+          <button class="sug-card" onclick="sendQuick('VPN connection problem')">
+            <div class="sug-icon"><i class="fas fa-network-wired"></i></div>
+            <div class="sug-title">VPN Issue</div>
+            <div class="sug-sub">Network & connectivity</div>
+          </button>
+        </div>
+      </div>`;
+    messageHistory = [];
+    hasMessages = false;
+    document.getElementById('rtime').textContent = '';
+  }
+
+  function toggleVoice() { alert('Voice input coming soon!'); }
+
+  function esc(t) {
+    const d = document.createElement('div');
+    d.textContent = t;
+    return d.innerHTML;
+  }
+</script>
+</body>
+</html>
